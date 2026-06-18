@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaserArt — Контакты</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <div class="logo-icon">⚡</div>
+            <h1>Laser<span>Art</span></h1>
+        </div>
+        <nav>
+            <a href="index.html">Каталог</a>
+            <a href="order.html">Заказать</a>
+            <a href="gallery.html">Галерея</a>
+            <a href="contacts.html" class="active">Контакты</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="sidebar">
+            <h3>Режим работы</h3>
+            <div class="work-schedule">
+                <div class="schedule-row">
+                    <span class="day">Пн–Пт</span>
+                    <span class="hours">9:00–19:00</span>
+                </div>
+                <div class="schedule-row">
+                    <span class="day">Суббота</span>
+                    <span class="hours">10:00–17:00</span>
+                </div>
+                <div class="schedule-row weekend">
+                    <span class="day">Воскресенье</span>
+                    <span class="hours">Выходной</span>
+                </div>
+            </div>
+            <div class="sidebar-divider"></div>
+            <div class="sidebar-info">
+                <div class="info-row">
+                    <span class="info-label">Статус</span>
+                    <span class="info-value status-open">● Открыто</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Заказы</span>
+                    <span class="info-value">принимаем</span>
+                </div>
+            </div>
+            <button onclick="window.location.href='order.html'">✦ Заказать</button>
+        </div>
+
+        <div class="content">
+            <div class="tabs">
+                <a href="contacts.html" class="active">Контакты</a>
+            </div>
+
+            <div class="contacts-grid">
+                <div class="contact-card contact-card--wide">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-body">
+                        <div class="contact-title">Адрес</div>
+                        <div class="contact-value">г. Москва, ул. Лесная, 12</div>
+                        <div class="contact-sub">2-й этаж, офис 204</div>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-body">
+                        <div class="contact-title">Телефон</div>
+                        <a class="contact-link" href="tel:+79001234567">+7 900 123 45 67</a>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-body">
+                        <div class="contact-title">Email</div>
+                        <a class="contact-link" href="mailto:info@laserart.ru">info@laserart.ru</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick contact form -->
+            <div class="quick-contact">
+                <div class="form-section-title">Написать нам</div>
+                <div class="form-row two-col">
+                    <div class="form-group">
+                        <label class="form-label">Имя</label>
+                        <input type="text" class="form-input" placeholder="Ваше имя">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Телефон или Email</label>
+                        <input type="text" class="form-input" placeholder="+7...">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Сообщение</label>
+                    <textarea class="form-textarea" placeholder="Опишите ваш вопрос..." rows="4"></textarea>
+                </div>
+                <button class="submit-btn" onclick="alert('Сообщение отправлено! Мы свяжемся с вами.')">Отправить →</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

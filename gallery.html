@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaserArt — Галерея работ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <div class="logo-icon">⚡</div>
+            <h1>Laser<span>Art</span></h1>
+        </div>
+        <nav>
+            <a href="index.html">Каталог</a>
+            <a href="order.html">Заказать</a>
+            <a href="gallery.html" class="active">Галерея</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="sidebar">
+            <h3>Фильтры</h3>
+            <a href="#" class="room active-gallery-filter" onclick="filterGallery('all',this)">
+                🔷 Все работы
+                <span class="dots">•••</span>
+            </a>
+            <a href="#" class="room" onclick="filterGallery('wood',this)">
+                🪵 Дерево
+                <span class="dots">•••</span>
+            </a>
+            <a href="#" class="room" onclick="filterGallery('metal',this)">
+                ⚙️ Металл
+                <span class="dots">•••</span>
+            </a>
+            <a href="#" class="room" onclick="filterGallery('glass',this)">
+                🔷 Стекло
+                <span class="dots">•••</span>
+            </a>
+            <a href="#" class="room" onclick="filterGallery('leather',this)">
+                👜 Кожа
+                <span class="dots">•••</span>
+            </a>
+            <a href="#" class="room" onclick="filterGallery('acrylic',this)">
+                🌟 Акрил
+                <span class="dots">•••</span>
+            </a>
+            <div class="sidebar-divider"></div>
+            <button onclick="window.location.href='order.html'">✦ Заказать похожее</button>
+        </div>
+
+        <div class="content">
+            <div class="tabs">
+                <a href="gallery.html" class="active">Наши работы</a>
+                <a href="order.html" class="filter">+ Заказать</a>
+            </div>
+
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Wood works -->
+                <div class="gallery-card" data-cat="wood">
+                    <div class="gallery-img gallery-img--1">
+                        <div class="gallery-emoji">🪵</div>
+                    </div>
+                    <div class="gallery-info">
+                        <span class="gallery-name">Фото-портрет на фанере</span>
+                        <span class="gallery-mat">Дерево · A4</span>
+                    </div>
+                </div>
+                <div class="gallery-card" data-cat="wood">
+                    <div class="gallery-img gallery-img--2">
+                        <div class="gallery-emoji">🏷</div>
+                    </div>
+                    <div class="gallery-info">
+                        <span class="gallery-name">Именная разделочная доска</span>
+                        <span class="gallery-mat">Дерево (дуб) · 30×20</span>
+                    </div>
+                </div>
+                <div class="gallery-card" data-cat="wood">
+                    <div class="gallery-img gallery-img--3">
+                        <div class="gallery-emoji">🪧</div>
+                    </div>
+                    <div class="gallery-info">
+                        <span class="gallery-name">Настенная табличка</span>
+                        <span class="gallery-mat">Дерево (берёза) · 20×10</span>
+                    </div>
+                </div>
+
+                <!-- Metal works -->
+                <div class="gallery-card" data-cat="metal">
+                    <div class="gallery-img gallery-img--4">
+                        <div class="gallery-emoji">⚙️</div>
+                    </div>
+                    <div class="gallery-info">
+                        <span class="gallery-name">Гравировка на алюминии</span>
+                        <span class="gallery-mat">Металл · 10×5</span>
+                    </div>
+                </div>
+                <div class="gallery-card" data-cat="metal">
+                    <div class="gallery-img gallery-img--5">
+                        <div class="gallery-emoji">🔩</div>
+                    </div>
+                    <div class="gallery-info">
+                        <span class="gallery-name">Металлические жетоны</span>
+                        <span class="gallery-mat">Сталь · Ø35мм</span>
+                    </div>
+                </div>
+
+                <!-- Glass works -->
+                <div class="gallery-card" data-cat="glass">
+                    <div class="gallery-img gallery-img--6">
+                        <div class="gallery-emoji">🔷</div>
+                    </div>
+                    <div class="gallery-info">
+                        <span class="gallery-name">Бокалы с логотипом</span>
+                        <span class="gallery-mat">Стекло · 350 мл</span>
+                    </div>
+                </div>
+                <div class="gallery-card" data-cat="glass">
+                    <div class="gallery-img gallery-img--7">
+                        <div class="gallery-emoji">🕯</div>
+                    </div>
+                    <div class="gallery-info">
+                        <span class="gallery-name">Стеклянная рамка</span>
+                        <span class="gallery-mat">Стекло · 15×20</span>
+                    </div>
+                </div>
+
+                <!-- Leather works -->
+                <div class="gallery-card" data-cat="leather">
+                    <div class="gallery-img gallery-img--8">
+                        <div class="gallery-emoji">👜</div>
+                    </div>
+                    <div class="gallery-info">
+                        <span class="gallery-name">Гравировка на портмоне</span>
+                        <span class="gallery-mat">Натуральная кожа</span>
+                    </div>
+                </div>
+                <div class="gallery-card" data-cat="leather">
+                    <div class="gallery-img gallery-img--9">
+                        <div class="gallery-emoji">🔑</div>
+                    </div>
+                    <div class="gallery-info">
+                        <span class="gallery-name">Кожаный брелок</span>
+                        <span class="gallery-mat">Кожа · 6×3</span>
+                    </div>
+                </div>
+
+                <!-- Acrylic works -->
+                <div class="gallery-card" data-cat="acrylic">
+                    <div class="gallery-img gallery-img--10">
+                        <div class="gallery-emoji">🌟</div>
+                    </div>
+                    <div class="gallery-info">
+                        <span class="gallery-name">Акриловая вывеска</span>
+                        <span class="gallery-mat">Акрил · 40×20</span>
+                    </div>
+                </div>
+                <div class="gallery-card" data-cat="acrylic">
+                    <div class="gallery-img gallery-img--11">
+                        <div class="gallery-emoji">💍</div>
+                    </div>
+                    <div class="gallery-info">
+                        <span class="gallery-name">Свадебные таблички</span>
+                        <span class="gallery-mat">Акрил · 15×5</span>
+                    </div>
+                </div>
+                <div class="gallery-card" data-cat="wood">
+                    <div class="gallery-img gallery-img--12">
+                        <div class="gallery-emoji">🎁</div>
+                    </div>
+                    <div class="gallery-info">
+                        <span class="gallery-name">Подарочный бокс с гравировкой</span>
+                        <span class="gallery-mat">Дерево · 20×15×8</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

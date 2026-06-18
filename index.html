@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaserArt — Лазерная гравировка</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <div class="logo-icon">⚡</div>
+            <h1>Laser<span>Art</span></h1>
+        </div>
+        <nav>
+            <a href="index.html" class="active">Каталог</a>
+            <a href="order.html">Заказать</a>
+            <a href="gallery.html">Галерея</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-divider" style="margin-top:0"></div>
+
+            <div class="sidebar-info">
+                <div class="info-row">
+                    <span class="info-label">Срок</span>
+                    <span class="info-value">от 1 дня</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Точность</span>
+                    <span class="info-value">0.01 мм</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Размер</span>
+                    <span class="info-value">до 600×400</span>
+                </div>
+            </div>
+
+            <button onclick="window.location.href='order.html'">✦ Заказать гравировку</button>
+        </div>
+
+        <!-- Main content -->
+        <div class="content">
+            <!-- Hero cards -->
+            <div class="large-cards" id="gifts">
+                <div class="large-card" onclick="window.location.href='order.html?cat=gifts'">
+                    <div class="card-img card-img--gifts">
+                        <div class="card-img-inner">🎁</div>
+                    </div>
+                    <div class="card-label">
+                        <span class="card-title">Подарки и сувениры</span>
+                        <span class="card-sub">от 350 ₽</span>
+                    </div>
+                </div>
+                <div class="large-card" onclick="window.location.href='order.html?cat=wood'" id="wood">
+                    <div class="card-img card-img--wood">
+                        <div class="card-img-inner">🪵</div>
+                    </div>
+                    <div class="card-label">
+                        <span class="card-title">Гравировка по дереву</span>
+                        <span class="card-sub">от 200 ₽</span>
+                    </div>
+                </div>
+                <div class="large-card" onclick="window.location.href='order.html?cat=metal'" id="metal">
+                    <div class="card-img card-img--metal">
+                        <div class="card-img-inner">⚙️</div>
+                    </div>
+                    <div class="card-label">
+                        <span class="card-title">Гравировка по металлу</span>
+                        <span class="card-sub">от 450 ₽</span>
+                    </div>
+                </div>
+                <div class="large-card" onclick="window.location.href='order.html?cat=leather'" id="leather">
+                    <div class="card-img card-img--leather">
+                        <div class="card-img-inner">👜</div>
+                    </div>
+                    <div class="card-label">
+                        <span class="card-title">Гравировка по коже</span>
+                        <span class="card-sub">от 250 ₽</span>
+                    </div>
+                </div>
+                <div class="large-card" onclick="window.location.href='order.html?cat=acrylic'" id="acrylic">
+                    <div class="card-img card-img--acrylic">
+                        <div class="card-img-inner">🌟</div>
+                    </div>
+                    <div class="card-label">
+                        <span class="card-title">Акриловые изделия</span>
+                        <span class="card-sub">от 350 ₽</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service cards grid -->
+            <div class="section-heading">Популярные услуги</div>
+            <div class="grid">
+                <div class="small-card" onclick="window.location.href='order.html?type=photo'">
+                    <span class="icon">🖼</span>
+                    <span class="device-name">Фото на дереве</span>
+                    <span class="device-data">от 500 ₽</span>
+                    <span class="badge badge-hot">Хит</span>
+                </div>
+                <div class="small-card" onclick="window.location.href='order.html?type=nameplate'">
+                    <span class="icon">🪧</span>
+                    <span class="device-name">Именные таблички</span>
+                    <span class="device-data">от 150 ₽</span>
+                    <span class="badge badge-new">Новое</span>
+                </div>
+                <div class="small-card" onclick="window.location.href='order.html?type=keychain'">
+                    <span class="icon">🔑</span>
+                    <span class="device-name">Брелоки</span>
+                    <span class="device-data">от 80 ₽</span>
+                    <span class="status on"></span>
+                </div>
+                <div class="small-card" onclick="window.location.href='order.html?type=cutting'">
+                    <span class="icon">✂️</span>
+                    <span class="device-name">Лазерная резка</span>
+                    <span class="device-data">от 120 ₽</span>
+                    <span class="status on"></span>
+                </div>
+                <div class="small-card" onclick="window.location.href='order.html?type=glass'" id="glass">
+                    <span class="icon">🔷</span>
+                    <span class="device-name">Гравировка стекла</span>
+                    <span class="device-data">от 300 ₽</span>
+                    <span class="status on"></span>
+                </div>
+                <div class="small-card" onclick="window.location.href='order.html?type=leather'" id="leather">
+                    <span class="icon">👜</span>
+                    <span class="device-name">Гравировка кожи</span>
+                    <span class="device-data">от 250 ₽</span>
+                    <span class="status on"></span>
+                </div>
+                <div class="small-card" onclick="window.location.href='order.html?type=acrylic'" id="acrylic">
+                    <span class="icon">🌟</span>
+                    <span class="device-name">Акриловые изделия</span>
+                    <span class="device-data">от 350 ₽</span>
+                    <span class="badge badge-new">Новое</span>
+                </div>
+                <div class="small-card" onclick="window.location.href='order.html?type=wedding'">
+                    <span class="icon">💍</span>
+                    <span class="device-name">Свадебные аксессуары</span>
+                    <span class="device-data">от 600 ₽</span>
+                    <span class="badge badge-hot">Хит</span>
+                </div>
+                <div class="small-card" onclick="window.location.href='order.html?type=logo'">
+                    <span class="icon">🏷</span>
+                    <span class="device-name">Логотипы и печати</span>
+                    <span class="device-data">от 180 ₽</span>
+                    <span class="status on"></span>
+                </div>
+            </div>
+
+            <!-- Stats section -->
+            <div class="stats-row">
+                <div class="stat-box">
+                    <div class="stat-num">1 200+</div>
+                    <div class="stat-lbl">выполненных заказов</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">0.01 мм</div>
+                    <div class="stat-lbl">точность гравировки</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">24 ч</div>
+                    <div class="stat-lbl">срочное изготовление</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">10+</div>
+                    <div class="stat-lbl">видов материалов</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

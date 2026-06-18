@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaserArt — Оформить заказ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <div class="logo-icon">⚡</div>
+            <h1>Laser<span>Art</span></h1>
+        </div>
+        <nav>
+            <a href="index.html">Каталог</a>
+            <a href="order.html" class="active">Заказать</a>
+            <a href="gallery.html">Галерея</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h3>Параметры</h3>
+
+            <div class="sidebar-section">
+                <div class="sidebar-label">Материал</div>
+                <div class="pill-group" id="material-pills">
+                    <span class="pill active" data-val="wood">Дерево</span>
+                    <span class="pill" data-val="metal">Металл</span>
+                    <span class="pill" data-val="glass">Стекло</span>
+                    <span class="pill" data-val="leather">Кожа</span>
+                    <span class="pill" data-val="acrylic">Акрил</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-label">Размер изделия</div>
+                <div class="pill-group" id="size-pills">
+                    <span class="pill active" data-val="small">до 10×10</span>
+                    <span class="pill" data-val="medium">до 20×20</span>
+                    <span class="pill" data-val="large">до 40×30</span>
+                    <span class="pill" data-val="custom">свой</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-label">Срочность</div>
+                <div class="pill-group" id="urgency-pills">
+                    <span class="pill active" data-val="standard">Стандарт (3-5 дней)</span>
+                    <span class="pill" data-val="express">Экспресс (24 часа)</span>
+                </div>
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <div class="price-box">
+                <div class="price-label">Предварительная цена</div>
+                <div class="price-value" id="preview-price">от 200 ₽</div>
+                <div class="price-note">точная цена — после расчёта</div>
+            </div>
+        </div>
+
+        <!-- Main content -->
+        <div class="content">
+            <div class="tabs">
+                <a href="index.html">Каталог</a>
+                <a href="order.html" class="active">Оформить заказ</a>
+            </div>
+
+            <div class="order-form">
+                <div class="form-section">
+                    <div class="form-section-title">1. Контактные данные</div>
+                    <div class="form-row two-col">
+                        <div class="form-group">
+                            <label class="form-label">Имя</label>
+                            <input type="text" class="form-input" placeholder="Ваше имя" id="f-name">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Телефон</label>
+                            <input type="tel" class="form-input" placeholder="+7 ___ ___ __ __" id="f-phone">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" placeholder="email@example.com" id="f-email">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-section-title">2. Описание заказа</div>
+                    <div class="form-group">
+                        <label class="form-label">Тип изделия</label>
+                        <select class="form-select" id="f-type">
+                            <option value="">— выберите —</option>
+                            <option value="photo">Фото на дереве</option>
+                            <option value="nameplate">Именная табличка</option>
+                            <option value="keychain">Брелок</option>
+                            <option value="cutting">Лазерная резка</option>
+                            <option value="glass">Гравировка стекла</option>
+                            <option value="leather">Гравировка кожи</option>
+                            <option value="acrylic">Акриловое изделие</option>
+                            <option value="wedding">Свадебный аксессуар</option>
+                            <option value="logo">Логотип / печать</option>
+                            <option value="other">Другое</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Текст для гравировки (если есть)</label>
+                        <textarea class="form-textarea" placeholder="Введите текст, надпись, имена..." id="f-text" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Дополнительные пожелания</label>
+                        <textarea class="form-textarea" placeholder="Шрифт, стиль, особые требования..." id="f-notes" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-section-title">3. Загрузить файл или эскиз</div>
+                    <div class="upload-area" id="upload-area" onclick="document.getElementById('file-input').click()">
+                        <div class="upload-icon">📁</div>
+                        <div class="upload-text">Нажмите или перетащите файл</div>
+                        <div class="upload-sub">PNG, JPG, PDF, SVG, AI — до 30 МБ</div>
+                        <input type="file" id="file-input" accept=".png,.jpg,.jpeg,.pdf,.svg,.ai" style="display:none" onchange="handleFile(this)">
+                    </div>
+                    <div id="file-info" class="file-info" style="display:none"></div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-section-title">4. Количество и доставка</div>
+                    <div class="form-row two-col">
+                        <div class="form-group">
+                            <label class="form-label">Количество</label>
+                            <div class="qty-row">
+                                <button class="qty-btn" onclick="changeQty(-1)">−</button>
+                                <input type="number" class="form-input qty-input" value="1" min="1" id="f-qty" oninput="updatePrice()">
+                                <button class="qty-btn" onclick="changeQty(1)">+</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Получение</label>
+                            <select class="form-select" id="f-delivery">
+                                <option value="pickup">Самовывоз (Москва)</option>
+                                <option value="cdek">СДЭК</option>
+                                <option value="pochta">Почта России</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-submit-row">
+                    <div class="final-price">
+                        <span class="final-price-label">Итого:</span>
+                        <span class="final-price-value" id="final-price">от 200 ₽</span>
+                    </div>
+                    <button class="submit-btn" onclick="submitOrder()">Отправить заказ →</button>
+                </div>
+            </div>
+
+            <!-- Success message (hidden) -->
+            <div class="success-msg" id="success-msg" style="display:none">
+                <div class="success-icon">✅</div>
+                <div class="success-title">Заказ принят!</div>
+                <div class="success-text">Мы свяжемся с вами в течение 1 часа для уточнения деталей и расчёта точной стоимости.</div>
+                <button class="back-btn" onclick="window.location.href='index.html'">← Вернуться в каталог</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
